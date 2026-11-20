@@ -64,6 +64,7 @@ in
         mprocs
         just
         util-linux
+        sshfs-fuse
       ];
 
       programs.yazi = {
@@ -81,6 +82,11 @@ in
           in
           {
             ucp = "${ucp-yazi}";
+            # FIXME: sshfs fails on mac
+            sshfs = {
+                package = pkgs.yaziPlugins.sshfs;
+                setup = true;
+            };
           }
           // (
             if pkgs.stdenv.hostPlatform.isDarwin then
@@ -124,6 +130,11 @@ in
               on = "y";
               run = "plugin ucp copy notify";
               desc = "Copy";
+            }
+            {
+              on = ["M" "s"];
+              run = "plugin sshfs -- menu";
+              desc = "Sshfs menu";
             }
           ]
           ++ (
