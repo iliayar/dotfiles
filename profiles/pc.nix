@@ -209,6 +209,10 @@
         theme = "gruvbox";
       };
 
+      ai = {
+        acp.enable = true;
+      };
+
       obsidian = {
         enable = true;
         path = "~/org/obsidian";
