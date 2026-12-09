@@ -14,6 +14,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    rex-rune.url = "github:shuv1337/rex-rune/v0.16.5";
+
     codestats-nvim = {
       url = "git+https://git.sr.ht/~iliayar/codestats.nvim";
       flake = false;
@@ -181,6 +188,7 @@
     , nix-darwin
     , vicinae
     , curd
+    , rex
     , ...
     }@inputs:
     let
@@ -216,6 +224,7 @@
                 profile
 
                 vicinae.homeManagerModules.default
+                rex.homeManagerModules.default
               ];
             };
 

@@ -21,6 +21,7 @@ in
     ./zellij
     ./net.nix
     ./caddy.nix
+    ./rex.nix
   ];
 
   options = {

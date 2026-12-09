@@ -237,6 +237,7 @@
       ssh.enable = true;
 
       zellij.enable = true;
+      rex.enable = true;
 
       net.enable = true;
     };
