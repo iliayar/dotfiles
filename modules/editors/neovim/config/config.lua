@@ -985,7 +985,11 @@ if nixcfg.aiACP.enable then
 end
 
 if nixcfg.herdr.enable then
-    require("herdr-nvim").setup({})
+    local runtime = nixcfg.herdr.runtime
+    if vim.fn.filereadable(runtime .. "/lua/herdr-rex-nvim/init.lua") == 1 then
+        vim.opt.runtimepath:prepend(runtime)
+        require("herdr-rex-nvim").setup({})
+    end
 end
 
 if nixcfg.langViper.enable then

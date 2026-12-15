@@ -1,0 +1,23 @@
+diff --git a/src/daemon/mod.rs b/src/daemon/mod.rs
+--- a/src/daemon/mod.rs
++++ b/src/daemon/mod.rs
+@@ -111,7 +111,8 @@ fn spawn_daemon(
+     // the daemon.
+     let vim_enter = format!(
+         "lua vim.api.nvim_create_autocmd('VimEnter',{{callback=function() \
+-         pcall(function() vim.opt.rtp:append({root:?}); require('herdr-nvim').setup() end) end}})",
++         pcall(function() if package.loaded['herdr-rex-nvim'] then return end; \
++         vim.opt.rtp:append({root:?}); require('herdr-nvim').setup() end) end}})",
+         root = plugin_root.display().to_string()
+     );
+     // Plumb the tab's identity into the daemon explicitly. The daemon is
+diff --git a/plugin/herdr-nvim.lua b/plugin/herdr-nvim.lua
+--- a/plugin/herdr-nvim.lua
++++ b/plugin/herdr-nvim.lua
+@@ -1,3 +1,5 @@
+ -- Registers the :Herdr user command (deferred require). setup() re-registers
+ -- idempotently, covering eager, lazy, and daemon-injected installs alike.
+-require("herdr-nvim.commands").register()
++if not package.loaded["herdr-rex-nvim"] then
++  require("herdr-nvim.commands").register()
++end

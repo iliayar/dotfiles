@@ -8,15 +8,16 @@
 }:
 
 # The herdr half of herdr-nvim, laid out as a herdr plugin directory:
-# $out/share/herdr-nvim is what `herdr plugin link` takes. The binary finds the
-# plugin's lua (injected into its sidebar nvim) by walking up from itself.
-# The nvim half is built from the same `src` in modules/editors/neovim.
+# $out/share/herdr-nvim is what `herdr plugin link` takes.
+# Bundled Lua is a fallback; the user's herdr-rex-nvim takes precedence.
 rustPlatform.buildRustPackage {
   pname = "herdr-nvim";
   inherit (lib.importTOML "${herdr-nvim-src}/herdr-plugin.toml") version;
 
   src = herdr-nvim-src;
   cargoLock.lockFile = "${herdr-nvim-src}/Cargo.lock";
+
+  patches = [ ./prefer-local-neovim-plugin.patch ];
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [

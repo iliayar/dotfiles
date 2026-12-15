@@ -125,11 +125,6 @@ let
     };
   };
 
-  herdr-nvim-pkg = pkgs.vimUtils.buildVimPlugin {
-    pname = "herdr-nvim";
-    inherit (pkgs.herdr-nvim) version src;
-  };
-
   cfg = config.custom.editors.nvim;
 
   nvim-exp = import ./nvim-exp { inherit pkgs; };
@@ -460,8 +455,9 @@ let
     };
 
     herdr = {
-      autoEnable = config.custom.ai.enable && config.custom.ai.herdr.enable;
-      plugins = [ herdr-nvim-pkg ];
+      autoEnable = config.custom.ai.enable
+        && (config.custom.ai.herdr.enable || config.custom.misc.rex.enable);
+      extraParameters.runtime = builtins.toJSON "${config.home.homeDirectory}/Repos/agents/herdr-rex-nvim";
     };
 
     exp = {
