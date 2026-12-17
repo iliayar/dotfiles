@@ -37,6 +37,11 @@
       flake = false;
     };
 
+    agent-tools = {
+      url = "git+ssh://git@github.com/iliayar/agents.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     secrets.url = "git+ssh://git@github.com/iliayar/dotfiles-secrets.git";
     # secrets.url = "path:/home/iliayar/Repos/dotfiles-secrets";
 

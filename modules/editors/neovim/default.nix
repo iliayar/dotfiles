@@ -11,6 +11,7 @@
   cangjie-nvim,
   nvim-rlalr,
   cjexplore-nvim,
+  agent-tools,
   ...
 }:
 
@@ -457,7 +458,7 @@ let
     herdr = {
       autoEnable = config.custom.ai.enable
         && (config.custom.ai.herdr.enable || config.custom.misc.rex.enable);
-      extraParameters.runtime = builtins.toJSON "${config.home.homeDirectory}/Repos/agents/herdr-rex-nvim";
+      plugins = [ agent-tools.packages.${system}.herdr-rex-nvim ];
     };
 
     exp = {

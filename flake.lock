@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agent-tools": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797502153,
+        "narHash": "sha256-hFXSH8mJ4lcvLoLTHXF/q2Yp+BochTKYcMPcK7DUyeQ=",
+        "ref": "refs/heads/master",
+        "rev": "38b04a36f25948c7326112036479ae4e86a38b55",
+        "revCount": 11,
+        "type": "git",
+        "url": "ssh://git@github.com/iliayar/agents.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/iliayar/agents.git"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -1709,6 +1729,7 @@
     },
     "root": {
       "inputs": {
+        "agent-tools": "agent-tools",
         "cangjie-nvim": "cangjie-nvim",
         "cfcli": "cfcli",
         "cjexplore-nvim": "cjexplore-nvim",
