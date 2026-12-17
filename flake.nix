@@ -32,13 +32,8 @@
       flake = false;
     };
 
-    herdr-nvim = {
-      url = "github:ChmaraX/herdr-nvim";
-      flake = false;
-    };
-
     agent-tools = {
-      url = "git+ssh://git@github.com/iliayar/agents.git";
+      url = "git+ssh://iliayar.tngl.sh@tangled.hermes.iliay.ar:2222/did:plc:2qej6t5jqvok2i4opcvxgo5t";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

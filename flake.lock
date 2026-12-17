@@ -13,11 +13,11 @@
         "rev": "38b04a36f25948c7326112036479ae4e86a38b55",
         "revCount": 11,
         "type": "git",
-        "url": "ssh://git@github.com/iliayar/agents.git"
+        "url": "ssh://iliayar.tngl.sh@tangled.hermes.iliay.ar:2222/did:plc:2qej6t5jqvok2i4opcvxgo5t"
       },
       "original": {
         "type": "git",
-        "url": "ssh://git@github.com/iliayar/agents.git"
+        "url": "ssh://iliayar.tngl.sh@tangled.hermes.iliay.ar:2222/did:plc:2qej6t5jqvok2i4opcvxgo5t"
       }
     },
     "bun2nix": {
@@ -950,22 +950,6 @@
         "url": "https://gitcode.com/iliayar/gitcode-cli-nix.git"
       }
     },
-    "herdr-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792697582,
-        "narHash": "sha256-XPa9UEd6NuSOhtPnd5jEuz6XBIEZwhE7Rkz8a1++iRE=",
-        "owner": "ChmaraX",
-        "repo": "herdr-nvim",
-        "rev": "b7c69cab2c1eb8754b505061e942fffc4a557a3e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ChmaraX",
-        "repo": "herdr-nvim",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -1027,11 +1011,11 @@
         "systems": "systems_9"
       },
       "locked": {
-        "lastModified": 1796892309,
-        "narHash": "sha256-wXvZDH4OY4dFYOuGhD0nlzorXDypJL15cLWxl8DyA7U=",
+        "lastModified": 1797499250,
+        "narHash": "sha256-Ok2HCXOsiHl3UUceh8AZQFVYEk6N9x+XtvEjAAg00S4=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "e641f80b4ed274d2eafaadef87d9fa8590edd6a0",
+        "rev": "9a7d0a883d1da85d420eb58839fba7b857b213c7",
         "type": "github"
       },
       "original": {
@@ -1743,7 +1727,6 @@
         "emacs-overlay": "emacs-overlay",
         "express-messenger": "express-messenger",
         "gitcode-cli": "gitcode-cli",
-        "herdr-nvim": "herdr-nvim",
         "home-manager": "home-manager",
         "libxft-bgra": "libxft-bgra",
         "nix-ai-tools": "nix-ai-tools",
