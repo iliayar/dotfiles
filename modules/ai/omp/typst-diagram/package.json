@@ -1,0 +1,11 @@
+{
+  "name": "omp-typst-diagram",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test ./test/render.test.ts"
+  },
+  "omp": {
+    "extensions": ["./index.ts"]
+  }
+}

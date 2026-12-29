@@ -79,10 +79,17 @@ in
         #  - omp install https://github.com/umputun/revdiff
         nix-ai-tools.packages.${system}.omp
         bun
-
+        typst
+      ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+        pkgs.bubblewrap
       ] ++ [
         codegraph.packages.${system}.default
       ];
+
+      home.file.".omp/agent/extensions/typst-diagram/index.ts".source =
+        ./omp/typst-diagram/index.ts;
+      home.file.".omp/agent/extensions/typst-diagram/render.ts".source =
+        ./omp/typst-diagram/render.ts;
 
       custom.misc.git.ignores = [
         ".codegraph"
