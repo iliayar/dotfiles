@@ -52,7 +52,8 @@
 
     study.sage.enable = false;
 
-    hw.qmk.enable = true;
+    # FIXME: build fails
+    # hw.qmk.enable = true;
 
     settings = { code-stats-machine = "MacBook"; };
 
@@ -181,6 +182,7 @@
       ssh.enable = true;
 
       zellij.enable = true;
+      rex.enable = true;
 
       # net.enable = true;
     };

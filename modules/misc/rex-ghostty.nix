@@ -87,29 +87,13 @@ let
     } // actions.${command})
   ) bindings;
 
-  resizeBindings = lib.concatMapStringsSep "\n" ({ key, command }:
-    let
-      luaKey = builtins.toJSON key;
-      # Rex resizes in percentage points, not Ghostty's pixels.
-      resize = builtins.match "resize_split:(left|right|up|down),[0-9]+" command;
-    in
-    if command == "activate_key_table:resize" then
-      ''rex.bind(${luaKey}, "client.mode.enter", { name = "resize" })''
-    else if command == "deactivate_key_table" && lib.hasPrefix "resize/" key then
-      ''rex.bind(${luaKey}, "client.mode.exit")''
-    else if resize != null && lib.hasPrefix "resize/" key then
-      ''rex.bind(${luaKey}, "pane.resize", { direction = ${builtins.toJSON (builtins.head resize)} })''
-    else
-      ""
-  ) bindings;
 in
 {
-  config = lib.mkIf (config.custom.misc.rex.enable && config.programs.ghostty.enable) {
-    programs.rex.config = ''
-      rex.mode("resize", { exclusive = true })
-      ${resizeBindings}
-    '';
-
+  config = lib.mkIf (
+    config.custom.misc.rex.enable
+    && pkgs.stdenv.hostPlatform.isLinux
+    && config.programs.ghostty.enable
+  ) {
     xdg.configFile."rex-rune/shortcuts.json".text = builtins.toJSON { inherit shortcuts; };
 
     home.activation.importRexRuneGhostty = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
