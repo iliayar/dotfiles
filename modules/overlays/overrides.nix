@@ -42,4 +42,6 @@ final: prev: {
       hash = "sha256-9qAw3Xsa0xN9b5ERiWEGL1fBq37GLskcrBj/6ax8PU4=";
     };
   });
+
+  waypaper = prev.waypaper.overrideAttrs (_: { version = "2.7"; });
 }

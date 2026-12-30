@@ -153,12 +153,6 @@
         inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    curd = {
-        # url = "github:Wraient/curd";
-        url = "github:iliayar/curd";
-        inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     express-messenger = {
         url = "github:blackfan321/express-messenger-nix";
         inputs.nixpkgs.follows = "nixpkgs";
@@ -187,7 +181,6 @@
     , deploy-rs
     , nix-darwin
     , vicinae
-    , curd
     , rex
     , ...
     }@inputs:
@@ -200,7 +193,7 @@
           nixpkgs-config = {
             inherit system overlays;
             config.allowUnfree = true;
-            config.permittedInsecurePackages = [ "electron-25.9.0" "sidequest-1.4.1" ];
+            config.permittedInsecurePackages = [ "electron-25.9.0" "sidequest-1.4.2" ];
           };
 
           pkgs = import nixpkgs nixpkgs-config;

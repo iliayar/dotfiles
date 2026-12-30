@@ -54,8 +54,6 @@
     bs-manager
     sidequest
 
-    curd
-
     express-messenger.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # FIXME: Use home-manager option
